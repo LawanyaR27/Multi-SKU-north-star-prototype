@@ -17,6 +17,7 @@ function figmaAssetResolver() {
 }
 
   export default defineConfig({
+    base: '/Multi-SKU-north-star-prototype/',
     plugins: [react(), tailwindcss(), figmaAssetResolver()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
@@ -65,7 +66,7 @@ function figmaAssetResolver() {
       outDir: 'build',
     },
     server: {
-      port: 3000,
+      port: process.env.PORT ? parseInt(process.env.PORT) : 3000,
       open: true,
     },
   });
